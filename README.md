@@ -525,9 +525,10 @@ passes that example's own test suite unchanged (see
 ## Development
 
 ```bash
-cargo fmt --all --check
-cargo clippy --all-targets --features test-support -- -D warnings
-cargo test --features test-support
+cargo xtask fmt
+cargo xtask clippy
+cargo xtask test
+cargo xtask ci     # each CI gate, in order
 cargo run --example notes
 ```
 

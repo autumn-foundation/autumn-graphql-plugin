@@ -5,13 +5,13 @@ async-graphql 7. One crate, published as `autumn-plugin-graphql`.
 
 ## Commands
 
-- Format: `cargo fmt --all` (CI: `cargo fmt --all --check`)
-- Lint: `cargo clippy --all-targets --features test-support -- -D warnings`
-  (pedantic + nursery are on in `Cargo.toml`)
-- Test: `cargo test --features test-support`
-- Test the boxed-trait build: `cargo test --features boxed-trait,test-support`
-- Test against Autumn `main`:
-  `cargo test --features test-support --config 'patch.crates-io.autumn-web.git="https://github.com/autumn-foundation/autumn"'`
+CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xtask list` shows the commands. `cargo xtask ci` runs all CI tasks in order. A new CI step is a task plus one `run: cargo xtask <task>` line. Do not put logic in the YAML.
+
+- Format: `cargo fmt --all` (CI: `cargo xtask fmt`)
+- Lint: `cargo xtask clippy` (both feature sets; pedantic + nursery are on in `Cargo.toml`)
+- Test: `cargo xtask test` (with `test-support`, then with `boxed-trait` too)
+- Test against Autumn `main`: `cargo xtask autumn-main`
+- Coverage: `cargo xtask coverage` (85% of the lines)
 - Example: `cargo run --example notes`
 
 Targets `autumn-web` 0.11 (ADR 0007). Bumping the Autumn series means bumping

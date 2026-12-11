@@ -11,6 +11,10 @@ keywords = ["graphql", "autumn", "async-graphql", "axum", "plugin"]
 categories = ["web-programming::http-server", "web-programming::websocket"]
 exclude = [".github/", "docs/"]
 
+[workspace]
+# The xtask crate is the task runner. It is not published.
+members = [".", "xtask"]
+
 [features]
 default = []
 # Test helpers (`autumn_plugin_graphql::testing`) for driving a mounted

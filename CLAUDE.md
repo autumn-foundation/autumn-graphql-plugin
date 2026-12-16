@@ -14,7 +14,7 @@ CI runs each gate through `cargo xtask <task>` (`xtask/src/repo.rs`). `cargo xta
 - Coverage: `cargo xtask coverage` (85% of the lines)
 - Example: `cargo run --example notes`
 
-Targets `autumn-web` 0.11 (ADR 0007). Bumping the Autumn series means bumping
+Targets `autumn-web` 0.12 (ADR 0007). Bumping the Autumn series means bumping
 the dependency **and** `SUPPORTED_AUTUMN_WEB` together — Autumn's contract
 gate panics at `AppBuilder::plugin` on a mismatch.
 
